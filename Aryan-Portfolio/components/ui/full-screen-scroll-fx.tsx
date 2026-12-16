@@ -8,9 +8,9 @@ export type FXSection={id:string;background:string;leftLabel:string;title:string
 export type FullScreenFXAPI={next:()=>void;prev:()=>void;goTo:(i:number)=>void;getIndex:()=>number;refresh:()=>void};
 export const FullScreenScrollFX=forwardRef<HTMLDivElement,{sections:FXSection[];apiRef?:React.Ref<FullScreenFXAPI>}>(({sections,apiRef},forwardedRef)=>{
  const root=useRef<HTMLDivElement|null>(null),stage=useRef<HTMLDivElement|null>(null),trigger=useRef<ScrollTrigger|null>(null);
- const [index,setIndex]=useState(0),[compact,setCompact]=useState(()=>typeof window!=='undefined'&&matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)').matches);
+ const [index,setIndex]=useState(0),[compact,setCompact]=useState(()=>typeof window!=='undefined'&&matchMedia('(prefers-reduced-motion: reduce)').matches);
  const indexRef=useRef(index);indexRef.current=index;
- useEffect(()=>{const mq=matchMedia('(max-width: 760px), (prefers-reduced-motion: reduce)');const update=()=>setCompact(mq.matches);mq.addEventListener('change',update);return()=>mq.removeEventListener('change',update)},[]);
+ useEffect(()=>{const mq=matchMedia('(prefers-reduced-motion: reduce)');const update=()=>setCompact(mq.matches);mq.addEventListener('change',update);return()=>mq.removeEventListener('change',update)},[]);
  useLayoutEffect(()=>{if(compact||!root.current||!stage.current)return;const ctx=gsap.context(()=>{trigger.current=ScrollTrigger.create({trigger:root.current,start:'top top',end:'bottom bottom',invalidateOnRefresh:true,onUpdate:self=>setIndex(Math.min(sections.length-1,Math.floor(self.progress*sections.length)))});},root);const refresh=()=>ScrollTrigger.refresh();window.addEventListener('load',refresh);return()=>{window.removeEventListener('load',refresh);ctx.revert();trigger.current=null}},[compact,sections.length]);
  useLayoutEffect(()=>{if(compact||!stage.current)return;const ctx=gsap.context(()=>{gsap.fromTo('.fx-project-copy',{opacity:.3,y:16},{opacity:1,y:0,duration:.5,overwrite:true})},stage);return()=>ctx.revert()},[index,compact]);
  function goTo(i:number){const n=Math.max(0,Math.min(sections.length-1,i));setIndex(n);if(!compact&&trigger.current){const t=trigger.current;window.scrollTo({top:t.start+(t.end-t.start)*(n+.2)/sections.length,behavior:'smooth'})}}
