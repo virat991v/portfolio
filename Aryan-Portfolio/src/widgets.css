@@ -9,7 +9,7 @@
 
 /* Keep the scroll-driven project sequence active on touch screens. */
 @media(max-width:760px){
-.fx:not(.fx-compact){height:calc(var(--fx-count)*90svh)}
+.fx:not(.fx-compact){height:calc(var(--fx-count)*60svh)}
 .fx:not(.fx-compact) .fx-stage{height:100svh;min-height:640px;padding:22px 20px}
 .fx:not(.fx-compact) .fx-heading{font-size:clamp(32px,9vw,43px);margin:10px 0 14px}
 .fx:not(.fx-compact) .fx-layout{display:flex;flex:1;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px;max-height:none;min-height:0}
